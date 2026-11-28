@@ -152,5 +152,7 @@ Create two ingress rules allowing traffic on TCP `8080`:
 
 **By Load Balancer IP:**
 ```bash
-curl -i [http://34.9.218.95/](http://34.9.218.95/)
-curl -i [http://34.9.218.95/health](http://34.9.218.95/health)
+curl -i http://External IPv4/
+curl -i http://External IPv4/health
+curl -i http://sufi-devops.xyz/
+curl -i http://sufi-devops.xyz/health
