@@ -38,7 +38,7 @@
 
 ---
 
-## Step 2 — Cloud Router and Cloud NAT (Private VM Egress)
+## Step 2 — Cloud Router and Cloud NAT
 
 Configure outbound internet access so private VMs (with no external IPs) can download `apt` and `pip` packages:
 
@@ -112,7 +112,7 @@ Create two ingress rules allowing traffic on TCP `8080`:
    - **Load balancer scope:** Regional (`us-central1`)
 2. **Frontend Configuration:**
    - **Protocol:** HTTP | **Port:** `80`
-   - **IP address:** Reserve static External IPv4 (`34.9.218.95`)
+   - **IP address:** Reserve static External IPv4
    - **VPC network:** `prod-vpc`
 3. **Backend Configuration:**
    - **Backend type:** Instance group (`mig-flask-app`)
@@ -121,7 +121,7 @@ Create two ingress rules allowing traffic on TCP `8080`:
 4. **Routing & Proxy Subnet:**
    - Use the default URL map pointing to the backend above and verify `subnet-proxy-only` is attached.
 5. **Review & Create:**
-   - Provision the load balancer and confirm `http://34.9.218.95/` returns `Hello from Flask on GCP (private subnet)!`.
+   - Provision the load balancer and confirm `http://External IPv4/` returns `Hello from Flask on GCP (private subnet)!`.
 
 ---
 
@@ -130,8 +130,8 @@ Create two ingress rules allowing traffic on TCP `8080`:
 1. **Create a Cloud DNS Public Zone:**
    - Go to **Network services → Cloud DNS → Create zone**
    - **Zone type:** Public
-   - **Zone name:** `sufi-devops-zone`
-   - **DNS name:** `sufi-devops.xyz.`
+   - **Zone name:** `sufi-devops-zone` 
+   - **DNS name:** `sufi-devops.xyz.`   ## Your domain name
    - Click **Create** and copy the 4 assigned nameservers (`ns-cloud-a1.googledomains.com` through `ns-cloud-a4.googledomains.com`).
 
 2. **Add Apex `A` Record in Cloud DNS:**
@@ -139,7 +139,7 @@ Create two ingress rules allowing traffic on TCP `8080`:
    - **Record type:** `A`
    - **DNS name:** *(leave blank for apex)*
    - **TTL:** `300`
-   - **IPv4 address:** `34.9.218.95`
+   - **IPv4 address:** `External IPv4`
    - Click **Save**.
 
 3. **Delegate Domain Nameservers in GoDaddy:**
